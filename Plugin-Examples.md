@@ -1,4 +1,4 @@
-# Basic Example
+# Basic Publish Example
 
 In our first example, we prepare three synthetic measurements and publish them
 to the console to make sure that our code is working.
