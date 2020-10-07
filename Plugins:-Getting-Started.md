@@ -17,9 +17,38 @@ import time
 plugin.init()
 
 while True:
-    # publish made up htu21d humidity value
-    plugin.publish('env.humidity.htu21d', 12.34)
+    # ... make up fake value from sensor...
+    value = 12.34
+    # publish value as htu21d temperature
+    plugin.publish('env.humidity.htu21d', value)
     time.sleep(1)
+```
+
+## Basic Subscribing
+
+```python
+import waggle.plugin as plugin
+import time
+from random import random
+
+plugin.init()
+plugin.subscribe('raw.#')
+
+while True:
+    msg = plugin.get()
+    if msg.name == 'raw.htu21d':
+        # ...insert real decode logic...
+        plugin.publish('env.temperature.htu21d', 20.0 + random())
+        plugin.publish('env.humidity.htu21d', 80.0 + random())
+        print('decode htu21d')
+    elif msg.name == 'raw.tmp112':
+        # ...insert real decode logic...
+        plugin.publish('env.temperature.tmp112', 21.0 + random())
+        print('decode tmp112')
+    elif msg.name == 'raw.tsys01':
+        # ...insert real decode logic...
+        plugin.publish('env.temperature.tsys01',21.0 + random())
+        print('decode tsys01')
 ```
 
 ## Technical Notes
