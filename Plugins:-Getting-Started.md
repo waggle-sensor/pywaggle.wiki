@@ -51,6 +51,24 @@ while True:
         print('decode tsys01')
 ```
 
+### Publishing Image Data
+
+Plugins can also publish image. For now, only ndarray formats are support like you get from Numpy or OpenCV.
+
+```python
+import waggle.plugin as plugin
+from waggle.data import open_data_source
+import time
+
+plugin.init()
+
+with open_data_source('image_bottom') as cam:
+    while True:
+        image = cam.get()
+        plugin.publish('image.bottom_camera', plugin.Image(image))
+        time.sleep(30)
+```
+
 ## Technical Notes
 
 Plugins use worker thread and communicate through queues. This makes them safe and easy to use in a range of existing designs (multithreaded, callback based, asyncio based, etc) without interrupting the program flow.
