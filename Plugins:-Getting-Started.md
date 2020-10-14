@@ -24,7 +24,7 @@ while True:
     time.sleep(1)
 ```
 
-## Basic Subscribing
+### Basic Subscribing
 
 ```python
 import waggle.plugin as plugin
