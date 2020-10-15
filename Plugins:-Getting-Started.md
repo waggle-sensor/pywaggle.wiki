@@ -80,7 +80,8 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 
 plugin.init()
-...
+
+# ...rest of code...
 ```
 
 ## Technical Notes
