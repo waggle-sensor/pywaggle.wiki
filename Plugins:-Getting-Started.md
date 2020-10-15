@@ -84,6 +84,18 @@ plugin.init()
 # ...rest of code...
 ```
 
+This will log output like:
+
+```txt
+DEBUG:waggle.plugin:starting plugin worker thread
+DEBUG:waggle.plugin:connecting to rabbitmq broker at rabbitmq:5672 with username "plugin"
+DEBUG:waggle.plugin:adding message to outgoing queue: Message(name='raw.htu21d', value=b'\x01\x02\x03\x04', timestamp=1602779735489527000, sender='')
+DEBUG:waggle.plugin:adding message to outgoing queue: Message(name='raw.tsys01', value=b'\x01\x02\x03\x04', timestamp=1602779735490071000, sender='')
+DEBUG:waggle.plugin:adding message to outgoing queue: Message(name='raw.tmp112', value=b'\x01\x02\x03\x04', timestamp=1602779735490235000, sender='')
+DEBUG:waggle.plugin:adding message to outgoing queue: Message(name='env.temperature.htu21d', value=81.53616460171816, timestamp=1602779735490363000, sender='')
+...
+```
+
 ## Technical Notes
 
 Plugins use worker thread and communicate through queues. This makes them safe and easy to use in a range of existing designs (multithreaded, callback based, asyncio based, etc) without interrupting the program flow.
