@@ -71,6 +71,20 @@ with open_data_source('image_bottom') as cam:
         time.sleep(30)
 ```
 
+### Debug Logging
+
+The `waggle.plugin` module uses a standard Python logger. This can be enabled using:
+
+```python
+import waggle.plugin as plugin
+import logging
+
+logging.basicConfig(level=logging.DEBUG)
+
+plugin.init()
+...
+```
+
 ## Technical Notes
 
 Plugins use worker thread and communicate through queues. This makes them safe and easy to use in a range of existing designs (multithreaded, callback based, asyncio based, etc) without interrupting the program flow.
