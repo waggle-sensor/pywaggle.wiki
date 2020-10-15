@@ -65,9 +65,7 @@ plugin.init()
 with open_data_source('image_bottom') as cam:
     while True:
         ts, image = cam.get()
-        # TODO fix time units. data shim returns seconds and publish takes nanoseconds.
-        ts_ns = int(ts*1e9)
-        plugin.publish('image.bottom_camera', plugin.Image(image), timestamp=ts_ns)
+        plugin.publish('image.bottom_camera', plugin.Image(image), timestamp=ts)
         time.sleep(30)
 ```
 
